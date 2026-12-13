@@ -21,7 +21,7 @@ export const experience: Experience[] = [
     period: { start: "Oct 2025", end: "Present" },
     highlights: [
       "Supports Fortune 500 clients' eForms and portals.",
-      "Resolved 200+ Jira tickets.",
+      "Resolved 300+ Jira tickets.",
       "Works on the legacy ePrise system (XML, jQuery, Bootstrap).",
       "PDF output engineering fixes, shared across the team.",
     ],

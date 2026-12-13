@@ -53,7 +53,7 @@ Rules:
 
 1. **Hero CTAs (Home):** "View Projects" (primary) + **"Download Resume"** — triggers a direct download of `/resume/Jhestin-Digap-Resume.pdf` via the `download` attribute.
 2. **About page — Professional History timeline** (vertical, scroll-animated: items reveal/draw in as they enter the viewport):
-   - **Technical Solutions Engineer — Rival (formerly SilkRoad Technology)** · Oct 2025–Present · Fortune 500 client eForms/portals, 200+ Jira tickets resolved, legacy ePrise system (XML, jQuery, Bootstrap), PDF output engineering fixes shared across team.
+   - **Technical Solutions Engineer — Rival (formerly SilkRoad Technology)** · Oct 2025–Present · Fortune 500 client eForms/portals, 300+ Jira tickets resolved, legacy ePrise system (XML, jQuery, Bootstrap), PDF output engineering fixes shared across team.
    - **Full-Stack Web Developer (OJT) — AP Global IT Solutions Inc.** · Jun–Jul 2024 · 240+ hours, React, reusable components, Git workflows.
    - **BS Computer Engineering — University of Rizal System, Antipolo** · 2021–2025.
 3. **Projects page:** featured project **Presyo** (product costing SaaS — TypeScript decimal-safe costing engine, Better Auth + Drizzle + PostgreSQL/Neon, Sentry + PostHog, deployed on Vercel) plus other V1 projects worth keeping.
