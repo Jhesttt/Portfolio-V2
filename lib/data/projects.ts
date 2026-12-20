@@ -103,7 +103,7 @@ export const anemolab: Project = {
 export const ursEvents: Project = {
   slug: "urs-event-booking",
   title: "URS Event Booking System",
-  category: "practice",
+  category: "development",
   label: "University of Rizal System",
   summary:
     "Led the development of our campus's official event booking system, enabling event reservations for student councils with conflict-free scheduling. Deployed using Vercel, Render, and Railway.",
@@ -135,6 +135,23 @@ export const sanjo: Project = {
   },
   stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Framer Motion", "React Router"],
   links: { live: "https://shotbysanjo.vercel.app/" },
+};
+
+export const patriciaArevalo: Project = {
+  slug: "patricia-arevalo",
+  title: "Patricia Arevalo",
+  category: "development",
+  label: "Built for a fellow developer",
+  summary:
+    "A portfolio for a junior web developer looking for a first role: a hero with a portrait and CV download, a career timeline, a contact form that emails through Resend, and light and dark themes checked against WCAG AA.",
+  image: {
+    src: "/projects/patricia-arevalo-promo.png",
+    width: 2560,
+    height: 1209,
+    alt: "Patricia Arevalo portfolio promo: a browser window and a phone showing the hero with a portrait and View projects and Download CV buttons, beside the title Junior Web Developer Portfolio and a list of its features.",
+  },
+  stack: ["Next.js", "TypeScript", "Tailwind CSS", "Resend", "Zod", "Vercel"],
+  links: { live: "https://patricia-arevalo.vercel.app/", github: "https://github.com/Jhesttt/Pat-Portfolio" },
 };
 
 export const portfolioV1: Project = {
@@ -366,13 +383,14 @@ export const allProjects: Project[] = [
   // Web development, in display order
   pixelFarm,
   sanjo,
+  patriciaArevalo,
   dotnote,
+  ursEvents, // team-built booking system (offline); 6 cards keep the 2-column grid on full rows
   portfolioV1,
   // UI/UX design
   rdchimeInventory,
   weatherSense,
   // Practice, most complex first: framework apps, multi-section sites, logic-heavy tools, then single components
-  ursEvents, // team-built booking system (offline); sits here so the 3-column grid ends on a full row
   newsHomepage, // Next.js + React components
   fyloLanding, // React landing page
   anemolab, // multi-section site with Materialize
@@ -387,7 +405,7 @@ export const allProjects: Project[] = [
 ];
 
 /** The four projects shown on Home, in order. Change these slugs to swap them. */
-export const featuredSlugs = ["presyo", "pixel-farm", "sanjo", "portfolio-v1"] as const;
+export const featuredSlugs = ["presyo", "pixel-farm", "sanjo", "patricia-arevalo"] as const;
 
 const bySlug = (slug: string) => allProjects.find((p) => p.slug === slug);
 
