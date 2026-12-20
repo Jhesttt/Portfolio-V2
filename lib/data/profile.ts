@@ -5,6 +5,11 @@ export const profile = {
   name: site.name,
   nickname: "Jhest",
   greeting: "Hi there!",
+  /**
+   * When Jhestin started learning web development: 2nd year of BS Computer Engineering (school year 2022-2023,
+   * which starts in August). Estimated from that, not an exact date; move it if a better one turns up.
+   */
+  webDevSince: new Date(2022, 7, 1),
   pitch:
     "I create clean, functional interfaces with a focus on simplicity, where every element serves a purpose.",
   portrait: {
@@ -12,6 +17,13 @@ export const profile = {
     width: 1537,
     height: 2048,
     alt: "Jhestin Digap smiling in a black jacket, standing on a grassy hillside with mountains behind.",
+  },
+  /** Formal studio portrait with the backdrop removed (transparent WebP), for the Home hero. */
+  heroPortrait: {
+    src: "/images/portrait-hero.webp",
+    width: 1128,
+    height: 1600,
+    alt: "Jhestin Digap smiling in a cream barong Tagalog, one hand resting on his chest.",
   },
 } as const;
 

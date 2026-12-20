@@ -131,6 +131,17 @@ export const interaction = {
   press: { scale: 0.98, transition: { duration: duration.instant, ease: ease.settle } },
 } as const;
 
+/**
+ * Hero stage. The portrait and its arch drift apart with the pointer (px at the viewport edge), and as the page
+ * scrolls the portrait sinks behind the floor line faster than the arch, handing over to the next section.
+ */
+export const stage = {
+  pointer: { portrait: 16, arch: -10, glow: 40 },
+  pointerSpring: { stiffness: 120, damping: 20, mass: 0.6 },
+  /** Scroll distance (px) over which the hand-over plays, and how far each layer travels in it. */
+  scroll: { range: 640, portraitSink: 150, archSink: 60, archScale: 0.94 },
+} as const;
+
 /** Mobile menu overlay and its staggered links. */
 export const menu = {
   overlay: {

@@ -532,6 +532,52 @@ html[data-theme-switching]::view-transition-new(root) {
 }
 
 /* ==========================================================================
+   Hero stage (components/sections/home/hero-stage.tsx): the arch grows up from the floor line, then the
+   portrait rises into it. CSS for the same reason as the intro: the portrait is the page's largest paint.
+   The keyframes use the individual scale/translate properties, so they compose with the Motion parallax
+   transforms set on the elements inside.
+   ========================================================================== */
+
+@keyframes stage-arch {
+  from {
+    opacity: 0.01;
+    scale: 1 0.15;
+  }
+  to {
+    opacity: 1;
+    scale: 1 1;
+  }
+}
+
+@keyframes stage-portrait {
+  from {
+    opacity: 0.01;
+    translate: 0 72px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.stage-arch {
+  transform-origin: 50% 100%;
+  animation: stage-arch 0.9s var(--ease-settle) 0.1s both;
+}
+
+.stage-portrait {
+  animation: stage-portrait 1s var(--ease-settle) 0.3s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-arch,
+  .stage-portrait {
+    animation-name: intro-fade;
+    animation-duration: 0.4s;
+  }
+}
+
+/* ==========================================================================
    Marquee (web stacks). Constant speed is the point, so linear is correct here.
    Two identical lists sit in one track; moving by -50% loops seamlessly.
    Paused on hover and keyboard focus. Reduced motion: static, wrapped, one copy.
