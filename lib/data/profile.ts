@@ -20,8 +20,8 @@ export const profile = {
   },
   /** Formal studio portrait with the backdrop removed (transparent WebP), for the Home hero. */
   heroPortrait: {
-    src: "/images/portrait-hero.webp",
-    width: 1128,
+    src: "/images/portrait-hero-cropped.webp",
+    width: 825,
     height: 1600,
     alt: "Jhestin Digap smiling in a cream barong Tagalog, one hand resting on his chest.",
   },
