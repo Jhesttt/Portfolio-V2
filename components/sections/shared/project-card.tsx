@@ -77,6 +77,8 @@ export function ProjectCard({
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-cursor="View"
+                data-cursor-icon="arrow"
                 className="inline-flex items-center gap-2 text-small font-medium text-accent after:absolute after:inset-0 after:rounded-card"
               >
                 {linkLabel}

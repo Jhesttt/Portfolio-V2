@@ -44,6 +44,7 @@ export function CopyEmailButton({
       type="button"
       onClick={copy}
       aria-label={`Copy email address ${email}`}
+      data-cursor={copied ? "Copied" : "Copy"}
       className={buttonStyles({ variant, withIcon: true, className })}
     >
       <span>{label ?? email}</span>

@@ -41,6 +41,10 @@ export const spring = {
   magnetic: { type: "spring", stiffness: 220, damping: 18, mass: 0.6 },
   /** Timeline nodes popping in. */
   pop: { type: "spring", stiffness: 380, damping: 22 },
+  /** Custom cursor ring trailing the pointer: a short, soft lag with no overshoot. */
+  cursorTrail: { stiffness: 520, damping: 42, mass: 0.6 },
+  /** Custom cursor morphing between states (ring grows, label pill pops). */
+  cursorMorph: { type: "spring", stiffness: 460, damping: 30 },
 } as const satisfies Record<string, Transition>;
 
 export const transition = {

@@ -52,6 +52,7 @@ export function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label={mounted ? `Switch to ${next} theme` : "Switch color theme"}
+      data-cursor={mounted ? (next === "dark" ? "Lights off" : "Lights on") : undefined}
       className="relative grid size-10 shrink-0 place-items-center rounded-full text-fg-muted transition-colors duration-300 hover:bg-surface-hover hover:text-fg"
     >
       <Sun weight="light" size={20} className="theme-icon theme-icon-sun absolute" />
