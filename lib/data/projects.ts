@@ -145,10 +145,10 @@ export const patriciaArevalo: Project = {
   summary:
     "A portfolio for a junior web developer looking for a first role: a hero with a portrait and CV download, a career timeline, a contact form that emails through Resend, and light and dark themes checked against WCAG AA.",
   image: {
-    src: "/projects/patricia-arevalo-promo.png",
+    src: "/projects/patricia-arevalo-cover.png",
     width: 2560,
     height: 1209,
-    alt: "Patricia Arevalo portfolio promo: a browser window and a phone showing the hero with a portrait and View projects and Download CV buttons, beside the title Junior Web Developer Portfolio and a list of its features.",
+    alt: "Patricia Arevalo portfolio cover on a rose background: a browser showing the light-mode hero with a portrait, flanked by a phone in dark mode and a phone showing the About page career timeline, with stickers for light and dark themes, WCAG AA contrast, a contact form via Resend and a career timeline.",
   },
   stack: ["Next.js", "TypeScript", "Tailwind CSS", "Resend", "Zod", "Vercel"],
   links: { live: "https://patricia-arevalo.vercel.app/", github: "https://github.com/Jhesttt/Pat-Portfolio" },
