@@ -19,6 +19,8 @@ export type Project = {
   details?: string[];
   /** Set when the project is no longer online: replaces the link with this short, muted note. */
   offline?: string;
+  /** Internal path of a full case study page, when there is one. */
+  caseStudy?: string;
 };
 
 /** RDCHIME Figma file (from V1). */
@@ -41,6 +43,7 @@ export const presyo: Project = {
   },
   stack: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL", "Better Auth", "Drizzle", "Neon", "Sentry", "PostHog", "Vercel"],
   links: { live: "https://presyoph.com/" },
+  caseStudy: "/projects/presyo",
   details: [
     "Decimal-safe costing engine written in TypeScript, so prices never drift from floating-point rounding.",
     "Better Auth for sign-in, with Drizzle ORM on PostgreSQL hosted on Neon.",

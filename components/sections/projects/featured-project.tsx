@@ -12,7 +12,7 @@ import type { Project } from "@/lib/data/projects";
  * right. One frosted (blurred) surface, per the blur budget.
  */
 export function FeaturedProject({ project }: { project: Project }) {
-  const { title, label, summary, image, stack, links, details } = project;
+  const { title, label, summary, image, stack, links, details, caseStudy } = project;
   return (
     <section aria-labelledby="featured-project" className="mx-auto w-full max-w-7xl px-4 pt-section sm:px-6 lg:px-8">
       <IntroItem index={3}>
@@ -36,11 +36,23 @@ export function FeaturedProject({ project }: { project: Project }) {
                 {title}
               </h2>
               <p className="mt-4 text-fg-muted">{summary}</p>
-              {links.live && (
-                <div className="mt-8">
-                  <Button href={links.live} external icon={<ArrowUpRight weight="light" size={18} />}>
-                    Visit presyoph.com
-                  </Button>
+              {(caseStudy || links.live) && (
+                <div className="mt-8 flex flex-wrap gap-3">
+                  {caseStudy && (
+                    <Button href={caseStudy} icon={<ArrowUpRight weight="light" size={18} />}>
+                      Read the case study
+                    </Button>
+                  )}
+                  {links.live && (
+                    <Button
+                      href={links.live}
+                      external
+                      variant={caseStudy ? "secondary" : "primary"}
+                      icon={<ArrowUpRight weight="light" size={18} />}
+                    >
+                      Visit presyoph.com
+                    </Button>
+                  )}
                 </div>
               )}
             </div>
