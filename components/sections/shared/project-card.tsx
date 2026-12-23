@@ -1,5 +1,6 @@
-import { ArrowUpRight, CloudSlash } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight, ArrowUpRight, CloudSlash } from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
+import { DirectionalLink } from "@/components/ui/directional-link";
 import { IMAGE_QUALITY } from "@/lib/images";
 import type { Project } from "@/lib/data/projects";
 import { cn } from "@/lib/utils";
@@ -16,6 +17,8 @@ const SIZES = {
  * Project card. Every card shares one image frame (the screenshots' native 1920:907 ratio), the same
  * padding and the same footer position (pushed to the bottom), so a grid of them lines up exactly.
  * The link is stretched over the whole card; hover only changes border, shadow and image scale.
+ * A project with a case study stretches the case study link instead, and keeps the live site as a smaller
+ * link layered above the stretched area (z-10), so visitors read how it was built before leaving the site.
  * `compact` is for 3-column grids: tighter padding and a smaller title. Summaries are never truncated.
  */
 export function ProjectCard({
@@ -28,7 +31,7 @@ export function ProjectCard({
   size?: "default" | "compact";
 }) {
   const compact = size === "compact";
-  const { title, label, summary, image, stack, links, offline } = project;
+  const { title, label, summary, image, stack, links, offline, caseStudy } = project;
   const href = links.live ?? links.figma ?? links.github;
   const linkLabel = links.live ? "View live site" : links.figma ? "View on Figma" : "View on GitHub";
   const max = MAX_TAGS[size];
@@ -71,7 +74,40 @@ export function ProjectCard({
             )}
           </ul>
 
-          {href && (
+          {caseStudy && (
+            <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-6">
+              <DirectionalLink
+                href={caseStudy}
+                data-cursor="Read"
+                data-cursor-icon="arrow"
+                className="inline-flex items-center gap-2 text-small font-medium text-accent after:absolute after:inset-0 after:rounded-card"
+              >
+                Read the case study
+                <span className="sr-only">: {title}</span>
+                <ArrowRight
+                  weight="light"
+                  size={16}
+                  className="transition-transform duration-500 ease-inertia group-hover:translate-x-0.5"
+                />
+              </DirectionalLink>
+              {links.live && (
+                <a
+                  href={links.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cursor="View"
+                  data-cursor-icon="arrow"
+                  className="relative z-10 inline-flex items-center gap-2 text-small text-fg-muted transition-colors duration-300 hover:text-fg"
+                >
+                  {linkLabel}
+                  <span className="sr-only">: {title}</span>
+                  <ArrowUpRight weight="light" size={16} />
+                </a>
+              )}
+            </div>
+          )}
+
+          {!caseStudy && href && (
             <div className="mt-auto pt-6">
               <a
                 href={href}

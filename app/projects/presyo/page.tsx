@@ -9,7 +9,7 @@ import { GlassCard } from "@/components/ui/glass-card";
 import { IntroItem } from "@/components/ui/intro";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { bugStories, caseStudyFacts, decisions, problem, production } from "@/lib/data/presyo-case-study";
+import { aiWorkflow, bugStories, caseStudyFacts, decisions, problem, production } from "@/lib/data/presyo-case-study";
 import { presyo } from "@/lib/data/projects";
 import { IMAGE_QUALITY } from "@/lib/images";
 import { pageMetadata } from "@/lib/seo";
@@ -44,9 +44,8 @@ export default function PresyoCaseStudyPage() {
           </>
         }
       >
-        A costing app I designed, built and run on my own. Sellers enter what they pay for ingredients and
-        packaging, and Presyo works out the true cost per unit, a price that hits their target margin, and what
-        to charge on GrabFood, Shopee and TikTok Shop.
+        A costing app I designed, built and run. Sellers enter what they pay for ingredients and packaging, and Presyo works out the true cost per unit, a price that hits their target
+        margin, and what to charge on GrabFood, Shopee and TikTok Shop.
       </PageIntro>
 
       <section aria-label="Project overview" className={`${container} pt-section`}>
@@ -118,6 +117,20 @@ export default function PresyoCaseStudyPage() {
                 <p className="text-small text-accent">{bug.foundBy}</p>
                 <h3 className="mt-2 text-h3 font-semibold text-fg">{bug.title}</h3>
                 <p className="mt-4 text-small text-fg-muted">{bug.body}</p>
+              </GlassCard>
+            </StaggerItem>
+          ))}
+        </Stagger>
+      </section>
+
+      <section aria-labelledby="ai-workflow" className={`${container} pt-section`}>
+        <SectionHeading id="ai-workflow" title={aiWorkflow.title} description={aiWorkflow.description} />
+        <Stagger className="mt-12 grid gap-4 lg:grid-cols-3">
+          {aiWorkflow.columns.map((col) => (
+            <StaggerItem key={col.title}>
+              <GlassCard as="article" className="h-full" coreClassName="p-6 sm:p-8">
+                <h3 className="text-h3 font-semibold text-fg">{col.title}</h3>
+                <p className="mt-4 text-small text-fg-muted">{col.body}</p>
               </GlassCard>
             </StaggerItem>
           ))}
