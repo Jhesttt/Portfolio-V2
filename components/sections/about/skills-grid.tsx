@@ -1,5 +1,6 @@
 import { Browsers, Database, HardDrives, Wrench } from "@phosphor-icons/react/dist/ssr";
 import type { Icon } from "@phosphor-icons/react";
+import { DirectionalLink } from "@/components/ui/directional-link";
 import { GlassCard } from "@/components/ui/glass-card";
 import { Stagger, StaggerItem } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -17,7 +18,22 @@ const groupIcons: Record<SkillGroupId, Icon> = {
 export function SkillsGrid() {
   return (
     <section aria-labelledby="skills" className="mx-auto w-full max-w-7xl px-4 pt-section sm:px-6 lg:px-8">
-      <SectionHeading id="skills" title="Skills" description="What I reach for at each layer of a product." />
+      <SectionHeading
+        id="skills"
+        title="Skills"
+        description={
+          <>
+            What I reach for at each layer of a product. This site follows its own design system:{" "}
+            <DirectionalLink
+              href="/colophon"
+              className="text-link underline decoration-line-strong underline-offset-4 transition-colors duration-300 hover:decoration-current"
+            >
+              see how it&apos;s built
+            </DirectionalLink>
+            .
+          </>
+        }
+      />
 
       <Stagger className="mt-12 grid auto-rows-fr grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
         {skillGroups.map((group) => {

@@ -17,6 +17,12 @@ export function SiteFooter() {
           <p className="mt-2 text-small text-fg-muted">
             {site.role}. Building with Next.js, React and TypeScript from {site.location}.
           </p>
+          <DirectionalLink
+            href="/colophon"
+            className="mt-3 inline-flex text-small text-fg-muted underline decoration-line-strong underline-offset-4 transition-colors duration-300 hover:text-fg hover:decoration-current"
+          >
+            How this site is built
+          </DirectionalLink>
         </div>
 
         <div className="flex flex-col gap-6 md:items-end">

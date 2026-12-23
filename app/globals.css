@@ -88,8 +88,9 @@
   --ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
 }
 
-/* Semantic tokens: light */
-:root {
+/* Semantic tokens: light. [data-theme="light"] also scopes them to a nested panel (the colophon's theme panels). */
+:root,
+[data-theme="light"] {
   color-scheme: light;
 
   --bg: var(--color-paper-100);
@@ -182,6 +183,7 @@
 /* Transparency is a user setting too: swap glass for solid, drop the blur. */
 @media (prefers-reduced-transparency: reduce) {
   :root,
+  [data-theme="light"],
   [data-theme="dark"] {
     --glass-fill: var(--surface);
     --glass-blur: 0px;

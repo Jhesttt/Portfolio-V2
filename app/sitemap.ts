@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { nav, siteUrl } from "@/lib/site";
 
 /** Pages outside the main nav. */
-const extraPaths = ["/projects/presyo"];
+const extraPaths = ["/projects/presyo", "/colophon"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
