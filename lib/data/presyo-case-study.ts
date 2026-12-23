@@ -60,7 +60,7 @@ export const bugStories: BugStory[] = [
   },
   {
     title: "\u201C30.0% margin, below your 30% target\u201D",
-    foundBy: "Found on a real product priced at \u20B115.08",
+    foundBy: "Found on a real product priced at PHP 15.08",
     body: "The badge compared the exact margin, 29.97%, while every screen rounds margin to one decimal. The app was showing the same number as both meeting and missing the goal. It now rounds before comparing, so a margin that reads as on target is on target on every screen that shows the badge.",
   },
   {

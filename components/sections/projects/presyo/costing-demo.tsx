@@ -38,7 +38,8 @@ const channels = [
   { name: "TikTok Shop", fee: 8 },
 ] as const;
 
-const peso = new Intl.NumberFormat("en-PH", { style: "currency", currency: "PHP" });
+// "PHP 25.13", not "₱25.13": none of the site's three fonts has a ₱ glyph, and the fallback looked out of place.
+const peso = new Intl.NumberFormat("en-PH", { style: "currency", currency: "PHP", currencyDisplay: "code" });
 const pct = (n: number) => `${n.toFixed(1)}%`;
 
 /** Engine step 7 to 8: price from a target margin, then the Philippine tax adjustment. */
