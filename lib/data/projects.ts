@@ -69,6 +69,25 @@ export const pixelFarm: Project = {
   links: { live: "https://pixel-farm-layout.vercel.app", github: "https://github.com/Jhesttt/pixel-farm-layout" },
 };
 
+export const christmasTree: Project = {
+  slug: "christmas-tree",
+  title: "Grow a Christmas Tree",
+  category: "development",
+  label: "Built on Christmas Eve",
+  // Figures come from the repo README and src/quality.ts (high tier: 52,000 needles).
+  summary:
+    "A 3D tree you grow from a seed, wrap in lights and decorate, with ornaments that ring when you tap them. Its 52,000 needles render in a single draw call, every sound is synthesized in the browser, and the page lowers its own quality to stay smooth on slower phones.",
+  image: {
+    // Promo built from three phone-size captures of the live site (grow, decorate, light).
+    src: "/projects/christmas-tree-promo.png",
+    width: 2560,
+    height: 1209,
+    alt: "Grow a Christmas Tree promo: the title beside three phones showing the tree growing from a bare trunk, decorated with ornaments, then lit with a star on top.",
+  },
+  stack: ["Three.js", "TypeScript", "Vite", "Web Audio API"],
+  links: { live: "https://star-ng-pasko.vercel.app/", github: "https://github.com/Jhesttt/christmas-tree" },
+};
+
 export const dotnote: Project = {
   slug: "dotnote",
   title: "DotNote.",
@@ -385,10 +404,11 @@ export const allProjects: Project[] = [
   presyo,
   // Web development, in display order
   pixelFarm,
+  christmasTree,
   sanjo,
   patriciaArevalo,
   dotnote,
-  ursEvents, // team-built booking system (offline); 6 cards keep the 2-column grid on full rows
+  ursEvents, // team-built booking system (offline); moves to the top of Practice when needed, see the rule below
   portfolioV1,
   // UI/UX design
   rdchimeInventory,
@@ -408,7 +428,7 @@ export const allProjects: Project[] = [
 ];
 
 /** The four projects shown on Home, in order. Change these slugs to swap them. */
-export const featuredSlugs = ["presyo", "pixel-farm", "sanjo", "patricia-arevalo"] as const;
+export const featuredSlugs = ["presyo", "pixel-farm", "christmas-tree", "patricia-arevalo"] as const;
 
 const bySlug = (slug: string) => allProjects.find((p) => p.slug === slug);
 
@@ -416,6 +436,19 @@ export const featuredProjects: Project[] = featuredSlugs.map(bySlug).filter((p):
 
 /** Projects page: Presyo is the feature; everything else is grouped by discipline. */
 export const otherProjects = allProjects.filter((p) => p.slug !== presyo.slug);
-export const developmentProjects = otherProjects.filter((p) => p.category === "development");
+/**
+ * Balancing rule (owner's call, 2026-12-24): Web development uses a 2-column grid, so it should hold an even
+ * number of cards. URS Event Booking is the swing card: it stays in Web development only when that makes the
+ * count even, and otherwise opens the Practice section. Add new projects freely; this sorts it out.
+ */
+const devWithoutUrs = otherProjects.filter((p) => p.category === "development" && p.slug !== ursEvents.slug);
+const ursInDevelopment = devWithoutUrs.length % 2 === 1;
+
+export const developmentProjects = otherProjects.filter(
+  (p) => p.category === "development" && (p.slug !== ursEvents.slug || ursInDevelopment),
+);
 export const designProjects = otherProjects.filter((p) => p.category === "design");
-export const practiceProjects = otherProjects.filter((p) => p.category === "practice");
+export const practiceProjects = [
+  ...(ursInDevelopment ? [] : [ursEvents]),
+  ...otherProjects.filter((p) => p.category === "practice"),
+];

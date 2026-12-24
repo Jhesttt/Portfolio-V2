@@ -26,7 +26,7 @@ export default function ProjectsPage() {
       <ProjectGroup
         id="development"
         title="Web development"
-        description="Web apps and sites I built, from a community tool and client work to my first portfolio."
+        description="Web apps and sites I built: a community tool, a 3D Christmas tree, client work and my first portfolio."
         projects={developmentProjects}
       />
 
